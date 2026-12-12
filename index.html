@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Worksheet Kiểm tra kiến thức Học kỳ I Tiếng Anh 9 (Global Success) – Trường THCS - DTNT Nam Đông, GV Hồ Văn Két. Chuẩn SCORM 1.2 cho LMS360 và màn hình cảm ứng lớp học." />
+  <title>WORKSHEET: Kiểm Tra Kiến Thức Học Kỳ I – Tiếng Anh 9 (10,0 điểm)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e3a8a;
+      --primary-tint: #eaf1ff;
+      --teal: #0f766e;
+      --teal-tint: #e6f5f3;
+      --accent: #d97706;
+      --accent-tint: #fef3c7;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.48;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* STICKY TOPBAR */
+    .topbar {
+      background: #0f2042;
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.24);
+    }
+
+    .brand-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-school {
+      font-size: 0.88rem;
+      color: #93c5fd;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      background: #fbbf24;
+      color: #0f172a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1a315e;
+      border: 1px solid #355490;
+      padding: 4px 10px;
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+
+    #timerDisplay {
+      font-size: 1.24rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #fbbf24;
+      min-width: 62px;
+      text-align: center;
+    }
+
+    #timerDisplay.urgent { color: #f87171; }
+
+    .top-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #28457d;
+      color: #ffffff;
+      min-height: 34px;
+    }
+
+    .top-btn:hover { background: #375ca3; }
+    .top-btn.amber { background: var(--accent); color: #ffffff; }
+    .top-btn.amber:hover { background: #b45309; }
+
+    /* STUDENT INFO BAR */
+    .student-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .student-bar input {
+      padding: 8px 13px;
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      font-size: 1.06rem;
+      font-weight: 600;
+    }
+
+    .student-bar input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* SECTION TABS */
+    .section-nav {
+      background: var(--surface);
+      border-bottom: 2px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 2px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 48px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-tint);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-score-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.12);
+      font-size: 0.92rem;
+    }
+
+    .tab-btn.active .tab-score-tag {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1360px;
+      margin: 18px auto 26px;
+      padding: 0 16px;
+    }
+
+    .part-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+      padding: 26px 28px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .part-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 2.3vw, 2.2rem);
+      color: var(--primary-hover);
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.38rem, 1.7vw, 1.65rem);
+      color: var(--primary-hover);
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      font-size: clamp(1.18rem, 1.38vw, 1.35rem);
+      color: var(--muted);
+    }
+
+    /* BUTTONS */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 1.14rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-teal { background: var(--teal); color: #ffffff; }
+    .btn-teal:hover { background: #115e59; }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: #b45309; }
+    .btn-secondary { background: #e2e8f0; color: var(--ink); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-outline { background: #ffffff; color: var(--primary); border: 2px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-tint); }
+
+    /* MỤC I: 5 TENSES */
+    .tense-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .tense-grid { grid-template-columns: 1fr; }
+    }
+
+    .tense-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .tense-head {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--primary-hover);
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .formula-row {
+      background: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .formula-row.ok { background: var(--ok-bg); border-color: #4ade80; }
+    .formula-row.err { background: var(--err-bg); border-color: #f87171; }
+
+    .formula-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    select.form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 9px;
+      font-size: 1.14rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    select.form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .key-hint {
+      display: none;
+      margin-top: 6px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    .show-keys .key-hint { display: block; }
+
+    /* MỤC II: 5 GRAMMAR COLUMNS */
+    .grammar-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .grammar-cols { grid-template-columns: 1fr; }
+    }
+
+    .gcol-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .gcol-title {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: var(--primary-hover);
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gcol-pts {
+      font-size: 0.95rem;
+      background: var(--primary-tint);
+      color: var(--primary-hover);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .verb-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .verb-item-row.ok { background: var(--ok-bg); border-color: #4ade80; }
+    .verb-item-row.err { background: var(--err-bg); border-color: #f87171; }
+
+    .verb-input {
+      width: 175px;
+      padding: 7px 11px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 1.16rem;
+      font-weight: 800;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .verb-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .ref-note {
+      background: #fffbeb;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #78350f;
+    }
+
+    /* MỤC III: 50 IRREGULAR VERBS */
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .irr-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.irr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.18rem;
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .irr-table th, .irr-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .irr-table th {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1.12rem;
+    }
+
+    .irr-table tr.ok { background: var(--ok-bg); }
+    .irr-table tr.err { background: var(--err-bg); }
+    .irr-table tr.hidden-row { display: none; }
+
+    .irr-inp {
+      width: 155px;
+      padding: 8px 10px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      background: #ffffff;
+    }
+
+    .irr-inp:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .speak-mini {
+      border: 1.5px solid #93c5fd;
+      background: var(--primary-tint);
+      color: var(--primary);
+      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* GLOBAL SUBMIT PANEL */
+    .submit-panel {
+      margin-top: 20px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 2px solid #bfdbfe;
+      box-shadow: var(--shadow-md);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .result-banner {
+      display: none;
+      margin-top: 16px;
+      background: #eff6ff;
+      border: 2px solid #2563eb;
+      border-radius: 14px;
+      padding: 18px 22px;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      line-height: 1.55;
+    }
+
+    /* WRONG ANSWERS MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 920px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .wrong-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.1rem;
+    }
+
+    .wrong-table th, .wrong-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .wrong-table th {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    @media (max-width: 720px) {
+      .part-panel { padding: 18px 14px; }
+      .irr-inp { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP CLASSROOM BAR -->
+  <header class="topbar">
+    <div class="brand-left">
+      <div class="brand-school">TRƯỜNG THCS - DTNT NAM ĐÔNG · GIÁO VIÊN: HỒ VĂN KÉT</div>
+      <div class="brand-title">WORKSHEET: KIỂM TRA KIẾN THỨC HỌC KỲ I – TIẾNG ANH 9</div>
+    </div>
+
+    <div class="hud-right">
+      <div class="score-pill" id="totalScorePill">Điểm: 0,00 / 10,0</div>
+      <div class="timer-box">
+        <span id="timerDisplay">30:00</span>
+        <button class="top-btn amber" id="timerToggleBtn" onclick="toggleTimer()">Start</button>
+        <button class="top-btn" onclick="resetTimer()">Reset</button>
+        <button class="top-btn" onclick="setTimerMinutes(15)">15'</button>
+        <button class="top-btn" onclick="setTimerMinutes(30)">30'</button>
+        <button class="top-btn" onclick="setTimerMinutes(45)">45'</button>
+      </div>
+      <button class="top-btn" onclick="toggleFullscreen()">⛶</button>
+    </div>
+  </header>
+
+  <!-- STUDENT INFO -->
+  <div class="student-bar">
+    <input type="text" id="studentName" placeholder="Họ và tên học sinh..." style="min-width:250px;" />
+    <input type="text" id="studentClass" placeholder="Lớp: 9/..." style="width:130px;" />
+    <span id="scormStatusText" style="font-size:0.98rem;font-weight:700;color:var(--muted);">Chế độ độc lập (tự động kết nối SCORM 1.2 nếu chạy trên LMS360)</span>
+  </div>
+
+  <!-- QUICK SECTION TABS -->
+  <nav class="section-nav" aria-label="Chuyển nhanh Mục I - II - III">
+    <button class="tab-btn active" id="tabBtn1" onclick="openPart(1)">
+      Mục I · 5 Thì Cơ Bản (3,0đ) <span class="tab-score-tag" id="tagP1">0,00 / 3,0</span>
+    </button>
+    <button class="tab-btn" id="tabBtn2" onclick="openPart(2)">
+      Mục II · 5 Cột Ngữ Pháp (2,0đ) <span class="tab-score-tag" id="tagP2">0,00 / 2,0</span>
+    </button>
+    <button class="tab-btn" id="tabBtn3" onclick="openPart(3)">
+      Mục III · 50 ĐT Bất Quy Tắc (5,0đ) <span class="tab-score-tag" id="tagP3">0,00 / 5,0</span>
+    </button>
+  </nav>
+
+  <main id="worksheetMain">
+    <!-- ==================== MỤC I (3,0 ĐIỂM) ==================== -->
+    <section class="part-panel active" id="part1">
+      <h1>MỤC I. BẢNG TỔNG HỢP 5 THÌ CƠ BẢN (3,0 điểm — mỗi ô đúng 0,15 điểm)</h1>
+      <p class="lead">Chọn đúng công thức Khẳng định <code>(+)</code>, Phủ định <code>(-)</code>, Nghi vấn <code>(?)</code> và Câu hỏi từ để hỏi <code>(Wh)</code> cho từng thì (20 ô × 0,15 = 3,0 điểm).</p>
+      <div class="tense-grid" id="tenseGrid"></div>
+    </section>
+
+    <!-- ==================== MỤC II (2,0 ĐIỂM) ==================== -->
+    <section class="part-panel" id="part2">
+      <h1>MỤC II. BẢNG CÁC ĐIỂM NGỮ PHÁP TRỌNG TÂM KHÁC (2,0 điểm — mỗi cột đúng 0,4 điểm)</h1>
+      <p class="lead">Hoàn thành cả 5 cột trọng tâm Học kỳ I (mỗi cột 0,4 điểm). Bấm <strong>Nộp bài &amp; Chấm điểm</strong> bên dưới để xem đáp án chuẩn.</p>
+
+      <div class="grammar-cols">
+        <!-- CỘT 1 -->
+        <div class="gcol-card">
+          <div class="gcol-title">
+            <span>1. Wh-word + to V1 &amp; Wish Clauses</span>
+            <span class="gcol-pts">0,4 điểm</span>
+          </div>
+          <div id="col1Container"></div>
+          <div class="ref-note">
+            <strong>Ghi chú chuẩn:</strong> 4 từ hỏi: <em>what, where, when, how...</em> · ĐT: <em>ask, wonder, decide, know...</em><br>
+            VD: <em>I don't know what to do.</em> · <em>I wish I had more time.</em> · <em>She wishes she were tall.</em>
+          </div>
+        </div>
+
+        <!-- CỘT 2 -->
+        <div class="gcol-card">
+          <div class="gcol-title">
+            <span>2. 10 Phrasal Verbs (Unit 1–3)</span>
+            <span class="gcol-pts">0,4 điểm</span>
+          </div>
+          <div id="col2Container"></div>
+        </div>
+
+        <!-- CỘT 3 -->
+        <div class="gcol-card">
+          <div class="gcol-title">
+            <span>3. Modal Verbs (ĐK loại 1)</span>
+            <span class="gcol-pts">0,4 điểm</span>
+          </div>
+          <div id="col3Container"></div>
+          <div class="ref-note">
+            <strong>Ví dụ:</strong><br>
+            • If you want to pass, you <strong>must</strong> study hard.<br>
+            • If it rains, we <strong>might</strong> stay home.
+          </div>
+        </div>
+
+        <!-- CỘT 4 -->
+        <div class="gcol-card">
+          <div class="gcol-title">
+            <span>4. 10 Verbs + to V1</span>
+            <span class="gcol-pts">0,4 điểm</span>
+          </div>
+          <div id="col4Container"></div>
+          <div class="ref-note"><strong>VD:</strong> We decided to go.</div>
+        </div>
+
+        <!-- CỘT 5 -->
+        <div class="gcol-card">
+          <div class="gcol-title">
+            <span>5. 10 Verbs + V-ing</span>
+            <span class="gcol-pts">0,4 điểm</span>
+          </div>
+          <div id="col5Container"></div>
+          <div class="ref-note"><strong>VD:</strong> He enjoys reading.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC III (5,0 ĐIỂM) ==================== -->
+    <section class="part-panel" id="part3">
+      <h1>MỤC III. 50 ĐỘNG TỪ BẤT QUY TẮC THÔNG DỤNG NHẤT (5,0 điểm — mỗi dòng đúng 0,1 điểm)</h1>
+      <p class="lead">Điền đúng cả <strong>V2</strong> và <strong>V3</strong> cho từng động từ (50 dòng × 0,1 = 5,0 điểm). Chạm 🔊 để nghe phát âm động từ.</p>
+
+      <div class="filter-strip" id="irrFilterStrip">
+        <button class="filter-btn active" onclick="filterIrr('all', this)">Tất cả (1–50)</button>
+        <button class="filter-btn" onclick="filterIrr('g1', this)">Nhóm 1 (1–17)</button>
+        <button class="filter-btn" onclick="filterIrr('g2', this)">Nhóm 2 (18–34)</button>
+        <button class="filter-btn" onclick="filterIrr('g3', this)">Nhóm 3 (35–50)</button>
+        <button class="filter-btn" onclick="filterIrr('wrong', this)">Chỉ xem câu sai</button>
+      </div>
+
+      <div class="irr-table-wrap">
+        <table class="irr-table">
+          <thead>
+            <tr>
+              <th>STT &amp; Nghĩa Việt</th>
+              <th>V1</th>
+              <th>V2 (Quá khứ đơn)</th>
+              <th>V3 (Quá khứ phân từ)</th>
+              <th>Đáp án chuẩn</th>
+              <th>🔊</th>
+            </tr>
+          </thead>
+          <tbody id="irrTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GLOBAL SUBMIT & REVIEW BAR -->
+    <div class="submit-panel">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="submitWorksheet()">✓ Nộp bài &amp; Chấm điểm (10,0 điểm)</button>
+        <button class="btn btn-accent" id="reviewWrongBtn" onclick="openWrongModal()" style="display:none;">🔍 Xem lại các câu làm sai (<span id="wrongCountSpan">0</span>)</button>
+        <button class="btn btn-outline" onclick="toggleShowKeys()">🔑 Hiện / Ẩn toàn bộ Đáp án chuẩn</button>
+      </div>
+      <button class="btn btn-secondary" onclick="resetWorksheet()">Làm lại phiếu từ đầu</button>
+    </div>
+
+    <div class="result-banner" id="resultBanner"></div>
+  </main>
+
+  <!-- WRONG ANSWERS REVIEW MODAL -->
+  <div class="modal-backdrop" id="wrongModal" onclick="if(event.target===this) closeWrongModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 style="margin:0;">🔍 Danh sách các câu làm sai cần ôn lại</h2>
+        <button class="btn btn-secondary" style="min-height:40px;padding:8px 14px;" onclick="closeWrongModal()">Đóng ✕</button>
+      </div>
+      <div id="wrongModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       VERBATIM DATA FROM WORKSHEET HK1 TA9 (FULL_DAP_AN & BAN_HOC_SINH)
+       ============================================================ */
+    const tensesData = [
+      {
+        id: "t1",
+        title: "1. Hiện tại đơn (Present Simple)",
+        rows: [
+          {
+            code: "(+)",
+            ans: "S + V(s/es) | S + am/is/are + N/Adj",
+            vd: "She works hard.",
+            opts: [
+              "S + V(s/es) | S + am/is/are + N/Adj",
+              "S + V2/V-ed | S + was/were + N/Adj",
+              "S + am/is/are + V-ing",
+              "S + have/has + V3/V-ed"
+            ]
+          },
+          {
+            code: "(-)",
+            ans: "S + do/does + not + V1 / S + am/is/are + not...",
+            vd: "He doesn't like tea.",
+            opts: [
+              "S + did + not + V1 / S + was/were + not...",
+              "S + do/does + not + V1 / S + am/is/are + not...",
+              "S + am/is/are + not + V-ing",
+              "S + have/has + not + V3/V-ed"
+            ]
+          },
+          {
+            code: "(?)",
+            ans: "Do/Does + S + V1? / Am/Is/Are + S + ...?",
+            vd: "Do you play chess?",
+            opts: [
+              "Did + S + V1? / Was/Were + S + ...?",
+              "Am/Is/Are + S + V-ing?",
+              "Do/Does + S + V1? / Am/Is/Are + S + ...?",
+              "Have/Has + S + V3/V-ed?"
+            ]
+          },
+          {
+            code: "(Wh)",
+            ans: "Wh + do/does + S + V1? / Wh + am/is/are + S...?",
+            vd: "Where do you live?",
+            opts: [
+              "Wh + did + S + V1? / Wh + was/were + S...?",
+              "Wh + am/is/are + S + V-ing?",
+              "Wh + have/has + S + V3/V-ed?",
+              "Wh + do/does + S + V1? / Wh + am/is/are + S...?"
+            ]
+          }
+        ]
+      },
+      {
+        id: "t2",
+        title: "2. Quá khứ đơn (Past Simple)",
+        rows: [
+          {
+            code: "(+)",
+            ans: "S + V2/V-ed | S + was/were + N/Adj",
+            vd: "They visited Hue.",
+            opts: [
+              "S + V(s/es) | S + am/is/are + N/Adj",
+              "S + V2/V-ed | S + was/were + N/Adj",
+              "S + was/were + V-ing",
+              "S + have/has + V3/V-ed"
+            ]
+          },
+          {
+            code: "(-)",
+            ans: "S + did + not + V1 / S + was/were + not...",
+            vd: "I didn't go out.",
+            opts: [
+              "S + do/does + not + V1 / S + am/is/are + not...",
+              "S + was/were + not + V-ing",
+              "S + did + not + V1 / S + was/were + not...",
+              "S + have/has + not + V3/V-ed"
+            ]
+          },
+          {
+            code: "(?)",
+            ans: "Did + S + V1? / Was/Were + S + ...?",
+            vd: "Did she call you?",
+            opts: [
+              "Did + S + V1? / Was/Were + S + ...?",
+              "Do/Does + S + V1? / Am/Is/Are + S + ...?",
+              "Was/Were + S + V-ing?",
+              "Have/Has + S + V3/V-ed?"
+            ]
+          },
+          {
+            code: "(Wh)",
+            ans: "Wh + did + S + V1? / Wh + was/were + S...?",
+            vd: "What did you buy?",
+            opts: [
+              "Wh + do/does + S + V1? / Wh + am/is/are + S...?",
+              "Wh + did + S + V1? / Wh + was/were + S...?",
+              "Wh + was/were + S + V-ing?",
+              "Wh + have/has + S + V3/V-ed?"
+            ]
+          }
+        ]
+      },
+      {
+        id: "t3",
+        title: "3. Hiện tại tiếp diễn (Present Continuous)",
+        rows: [
+          {
+            code: "(+)",
+            ans: "S + am/is/are + V-ing",
+            vd: "We are studying.",
+            opts: [
+              "S + was/were + V-ing",
+              "S + am/is/are + V-ing",
+              "S + V(s/es) | S + am/is/are + N/Adj",
+              "S + have/has + V3/V-ed"
+            ]
+          },
+          {
+            code: "(-)",
+            ans: "S + am/is/are + not + V-ing",
+            vd: "She isn't sleeping.",
+            opts: [
+              "S + am/is/are + not + V-ing",
+              "S + was/were + not + V-ing",
+              "S + do/does + not + V1 / S + am/is/are + not...",
+              "S + have/has + not + V3/V-ed"
+            ]
+          },
+          {
+            code: "(?)",
+            ans: "Am/Is/Are + S + V-ing?",
+            vd: "Are you listening?",
+            opts: [
+              "Was/Were + S + V-ing?",
+              "Do/Does + S + V1? / Am/Is/Are + S + ...?",
+              "Am/Is/Are + S + V-ing?",
+              "Have/Has + S + V3/V-ed?"
+            ]
+          },
+          {
+            code: "(Wh)",
+            ans: "Wh + am/is/are + S + V-ing?",
+            vd: "What are you doing?",
+            opts: [
+              "Wh + was/were + S + V-ing?",
+              "Wh + do/does + S + V1? / Wh + am/is/are + S...?",
+              "Wh + have/has + S + V3/V-ed?",
+              "Wh + am/is/are + S + V-ing?"
+            ]
+          }
+        ]
+      },
+      {
+        id: "t4",
+        title: "4. Quá khứ tiếp diễn (Past Continuous)",
+        rows: [
+          {
+            code: "(+)",
+            ans: "S + was/were + V-ing",
+            vd: "He was reading.",
+            opts: [
+              "S + am/is/are + V-ing",
+              "S + V2/V-ed | S + was/were + N/Adj",
+              "S + was/were + V-ing",
+              "S + have/has + V3/V-ed"
+            ]
+          },
+          {
+            code: "(-)",
+            ans: "S + was/were + not + V-ing",
+            vd: "They weren't playing.",
+            opts: [
+              "S + am/is/are + not + V-ing",
+              "S + did + not + V1 / S + was/were + not...",
+              "S + was/were + not + V-ing",
+              "S + have/has + not + V3/V-ed"
+            ]
+          },
+          {
+            code: "(?)",
+            ans: "Was/Were + S + V-ing?",
+            vd: "Was it raining?",
+            opts: [
+              "Am/Is/Are + S + V-ing?",
+              "Was/Were + S + V-ing?",
+              "Did + S + V1? / Was/Were + S + ...?",
+              "Have/Has + S + V3/V-ed?"
+            ]
+          },
+          {
+            code: "(Wh)",
+            ans: "Wh + was/were + S + V-ing?",
+            vd: "Why was she crying?",
+            opts: [
+              "Wh + was/were + S + V-ing?",
+              "Wh + am/is/are + S + V-ing?",
+              "Wh + did + S + V1? / Wh + was/were + S...?",
+              "Wh + have/has + S + V3/V-ed?"
+            ]
+          }
+        ]
+      },
+      {
+        id: "t5",
+        title: "5. Hiện tại hoàn thành (Present Perfect)",
+        rows: [
+          {
+            code: "(+)",
+            ans: "S + have/has + V3/V-ed",
+            vd: "I have lived here.",
+            opts: [
+              "S + V2/V-ed | S + was/were + N/Adj",
+              "S + am/is/are + V-ing",
+              "S + was/were + V-ing",
+              "S + have/has + V3/V-ed"
+            ]
+          },
+          {
+            code: "(-)",
+            ans: "S + have/has + not + V3/V-ed",
+            vd: "We haven't met.",
+            opts: [
+              "S + have/has + not + V3/V-ed",
+              "S + did + not + V1 / S + was/were + not...",
+              "S + am/is/are + not + V-ing",
+              "S + was/were + not + V-ing"
+            ]
+          },
+          {
+            code: "(?)",
+            ans: "Have/Has + S + V3/V-ed?",
+            vd: "Have you finished?",
+            opts: [
+              "Do/Does + S + V1? / Am/Is/Are + S + ...?",
+              "Did + S + V1? / Was/Were + S + ...?",
+              "Have/Has + S + V3/V-ed?",
+              "Was/Were + S + V-ing?"
+            ]
+          },
+          {
+            code: "(Wh)",
+            ans: "Wh + have/has + S + V3/V-ed?",
+            vd: "How long have you...?",
+            opts: [
+              "Wh + did + S + V1? / Wh + was/were + S...?",
+              "Wh + am/is/are + S + V-ing?",
+              "Wh + have/has + S + V3/V-ed?",
+              "Wh + was/were + S + V-ing?"
+            ]
+          }
+        ]
+      }
+    ];
+
+    // MỤC II - Cột 1 (4 items × 0.10 = 0.40đ)
+    const col1Items = [
+      {
+        id: "c1_1",
+        label: "A. Wh-word + to V1: S + V + ...",
+        ans: "Wh-word + to V1",
+        opts: ["Wh-word + to V1", "Wh-word + V-ing", "Wh-word + V2/V-ed", "to + Wh-word + V1"]
+      },
+      {
+        id: "c1_2",
+        label: "B1. Wish (ĐT thường): S + wish(es) + S + ...",
+        ans: "V2/V-ed",
+        opts: ["V(s/es)", "V2/V-ed", "have/has + V3", "will + V1"]
+      },
+      {
+        id: "c1_3",
+        label: "B2. Wish (To be): S + wish(es) + S + ...",
+        ans: "were...",
+        opts: ["am/is/are...", "were...", "will be...", "been..."]
+      },
+      {
+        id: "c1_4",
+        label: "B3. Wish (Có thể): S + wish(es) + S + ...",
+        ans: "could + V1",
+        opts: ["can + V1", "could + V1", "must + V1", "could + V-ing"]
+      }
+    ];
+
+    // MỤC II - Cột 2: 10 Phrasal Verbs (10 × 0.04 = 0.40đ)
+    const col2Items = [
+      { n: 1, vi: "truyền lại", valid: ["pass down", "hand down"], key: "pass down" },
+      { n: 2, vi: "sống bằng (nghề)", valid: ["live on"], key: "live on" },
+      { n: 3, vi: "giải quyết, xử lý", valid: ["deal with"], key: "deal with" },
+      { n: 4, vi: "ngắm nghía", valid: ["look around"], key: "look around" },
+      { n: 5, vi: "quay trở lại", valid: ["come back"], key: "come back" },
+      { n: 6, vi: "tìm ra thông tin", valid: ["find out"], key: "find out" },
+      { n: 7, vi: "cắt giảm", valid: ["cut down on"], key: "cut down on" },
+      { n: 8, vi: "hòa thuận với", valid: ["get on with"], key: "get on with" },
+      { n: 9, vi: "hết, cạn kiệt", valid: ["run out of"], key: "run out of" },
+      { n: 10, vi: "truyền lại", valid: ["hand down", "pass down"], key: "hand down" }
+    ];
+
+    // MỤC II - Cột 3: Modal Verbs (ĐK loại 1) (5 × 0.08 = 0.40đ)
+    const col3Items = [
+      {
+        id: "c3_1",
+        label: "Mệnh đề If (ĐK loại 1): If + S + ...",
+        ans: "V(s/es)",
+        opts: ["V(s/es)", "V2/V-ed", "will + V1", "had + V3"]
+      },
+      {
+        id: "c3_2",
+        label: "Mệnh đề chính (ĐK loại 1): S + ... + V1",
+        ans: "can/must/should/may/might",
+        opts: ["can/must/should/may/might", "was/were", "did/didn't", "have/has"]
+      },
+      {
+        id: "c3_3",
+        label: "Ý nghĩa: can / may / might",
+        ans: "khả năng/xin phép (có thể)",
+        opts: ["khả năng/xin phép (có thể)", "bắt buộc (phải)", "lời khuyên (nên)", "sự cấm đoán (không được)"]
+      },
+      {
+        id: "c3_4",
+        label: "Ý nghĩa: must / have to",
+        ans: "bắt buộc (phải)",
+        opts: ["khả năng/xin phép (có thể)", "bắt buộc (phải)", "lời khuyên (nên)", "dự đoán quá khứ"]
+      },
+      {
+        id: "c3_5",
+        label: "Ý nghĩa: should / ought to",
+        ans: "lời khuyên (nên)",
+        opts: ["khả năng/xin phép (có thể)", "bắt buộc (phải)", "lời khuyên (nên)", "thói quen quá khứ"]
+      }
+    ];
+
+    // MỤC II - Cột 4: 10 Verbs + to V1 (10 × 0.04 = 0.40đ)
+    const col4Items = [
+      { n: 1, vi: "muốn", valid: ["want"], key: "want" },
+      { n: 2, vi: "quyết định", valid: ["decide"], key: "decide" },
+      { n: 3, vi: "dự định", valid: ["plan"], key: "plan" },
+      { n: 4, vi: "hy vọng", valid: ["hope"], key: "hope" },
+      { n: 5, vi: "hứa", valid: ["promise"], key: "promise" },
+      { n: 6, vi: "đồng ý", valid: ["agree"], key: "agree" },
+      { n: 7, vi: "từ chối", valid: ["refuse"], key: "refuse" },
+      { n: 8, vi: "học", valid: ["learn"], key: "learn" },
+      { n: 9, vi: "đề nghị", valid: ["offer"], key: "offer" },
+      { n: 10, vi: "mong đợi", valid: ["expect"], key: "expect" }
+    ];
+
+    // MỤC II - Cột 5: 10 Verbs + V-ing (10 × 0.04 = 0.40đ)
+    const col5Items = [
+      { n: 1, vi: "thích thú", valid: ["enjoy"], key: "enjoy" },
+      { n: 2, vi: "thích, mến", valid: ["fancy"], key: "fancy" },
+      { n: 3, vi: "phiền, ngại", valid: ["mind"], key: "mind" },
+      { n: 4, vi: "tránh", valid: ["avoid"], key: "avoid" },
+      { n: 5, vi: "hoàn thành", valid: ["finish"], key: "finish" },
+      { n: 6, vi: "đề nghị, gợi ý", valid: ["suggest"], key: "suggest" },
+      { n: 7, vi: "luyện tập", valid: ["practice", "practise"], key: "practice" },
+      { n: 8, vi: "tiếp tục", valid: ["keep"], key: "keep" },
+      { n: 9, vi: "phủ nhận", valid: ["deny"], key: "deny" },
+      { n: 10, vi: "cân nhắc", valid: ["consider"], key: "consider" }
+    ];
+
+    // MỤC III: 50 Irregular Verbs (verbatim from Full_Dap_An & Ban_Hoc_Sinh)
+    const irregularVerbs = [
+      { n: 1, vi: "thì, là, ở", v1: "be", v2: ["was/were", "was / were", "was, were", "was", "were"], v3: ["been"], d2: "was/were", d3: "been" },
+      { n: 2, vi: "trở thành", v1: "become", v2: ["became"], v3: ["become"], d2: "became", d3: "become" },
+      { n: 3, vi: "bắt đầu", v1: "begin", v2: ["began"], v3: ["begun"], d2: "began", d3: "begun" },
+      { n: 4, vi: "làm vỡ, gãy", v1: "break", v2: ["broke"], v3: ["broken"], d2: "broke", d3: "broken" },
+      { n: 5, vi: "mang lại", v1: "bring", v2: ["brought"], v3: ["brought"], d2: "brought", d3: "brought" },
+      { n: 6, vi: "xây dựng", v1: "build", v2: ["built"], v3: ["built"], d2: "built", d3: "built" },
+      { n: 7, vi: "mua", v1: "buy", v2: ["bought"], v3: ["bought"], d2: "bought", d3: "bought" },
+      { n: 8, vi: "bắt, chụp", v1: "catch", v2: ["caught"], v3: ["caught"], d2: "caught", d3: "caught" },
+      { n: 9, vi: "chọn lựa", v1: "choose", v2: ["chose"], v3: ["chosen"], d2: "chose", d3: "chosen" },
+      { n: 10, vi: "đến, tới", v1: "come", v2: ["came"], v3: ["come"], d2: "came", d3: "come" },
+      { n: 11, vi: "trị giá", v1: "cost", v2: ["cost"], v3: ["cost"], d2: "cost", d3: "cost" },
+      { n: 12, vi: "cắt, chặt", v1: "cut", v2: ["cut"], v3: ["cut"], d2: "cut", d3: "cut" },
+      { n: 13, vi: "làm", v1: "do", v2: ["did"], v3: ["done"], d2: "did", d3: "done" },
+      { n: 14, vi: "vẽ", v1: "draw", v2: ["drew"], v3: ["drawn"], d2: "drew", d3: "drawn" },
+      { n: 15, vi: "uống", v1: "drink", v2: ["drank"], v3: ["drunk"], d2: "drank", d3: "drunk" },
+      { n: 16, vi: "lái xe", v1: "drive", v2: ["drove"], v3: ["driven"], d2: "drove", d3: "driven" },
+      { n: 17, vi: "ăn", v1: "eat", v2: ["ate"], v3: ["eaten"], d2: "ate", d3: "eaten" },
+      { n: 18, vi: "ngã, rơi", v1: "fall", v2: ["fell"], v3: ["fallen"], d2: "fell", d3: "fallen" },
+      { n: 19, vi: "cảm thấy", v1: "feel", v2: ["felt"], v3: ["felt"], d2: "felt", d3: "felt" },
+      { n: 20, vi: "tìm thấy", v1: "find", v2: ["found"], v3: ["found"], d2: "found", d3: "found" },
+      { n: 21, vi: "bay", v1: "fly", v2: ["flew"], v3: ["flown"], d2: "flew", d3: "flown" },
+      { n: 22, vi: "quên", v1: "forget", v2: ["forgot"], v3: ["forgotten"], d2: "forgot", d3: "forgotten" },
+      { n: 23, vi: "có được", v1: "get", v2: ["got"], v3: ["got/gotten", "got / gotten", "got", "gotten"], d2: "got", d3: "got/gotten" },
+      { n: 24, vi: "cho, tặng", v1: "give", v2: ["gave"], v3: ["given"], d2: "gave", d3: "given" },
+      { n: 25, vi: "đi", v1: "go", v2: ["went"], v3: ["gone"], d2: "went", d3: "gone" },
+      { n: 26, vi: "lớn lên", v1: "grow", v2: ["grew"], v3: ["grown"], d2: "grew", d3: "grown" },
+      { n: 27, vi: "có", v1: "have", v2: ["had"], v3: ["had"], d2: "had", d3: "had" },
+      { n: 28, vi: "nghe", v1: "hear", v2: ["heard"], v3: ["heard"], d2: "heard", d3: "heard" },
+      { n: 29, vi: "giữ, cầm", v1: "hold", v2: ["held"], v3: ["held"], d2: "held", d3: "held" },
+      { n: 30, vi: "giữ gìn", v1: "keep", v2: ["kept"], v3: ["kept"], d2: "kept", d3: "kept" },
+      { n: 31, vi: "biết", v1: "know", v2: ["knew"], v3: ["known"], d2: "knew", d3: "known" },
+      { n: 32, vi: "rời đi", v1: "leave", v2: ["left"], v3: ["left"], d2: "left", d3: "left" },
+      { n: 33, vi: "cho mượn", v1: "lend", v2: ["lent"], v3: ["lent"], d2: "lent", d3: "lent" },
+      { n: 34, vi: "đánh mất", v1: "lose", v2: ["lost"], v3: ["lost"], d2: "lost", d3: "lost" },
+      { n: 35, vi: "làm, tạo", v1: "make", v2: ["made"], v3: ["made"], d2: "made", d3: "made" },
+      { n: 36, vi: "gặp gỡ", v1: "meet", v2: ["met"], v3: ["met"], d2: "met", d3: "met" },
+      { n: 37, vi: "trả tiền", v1: "pay", v2: ["paid"], v3: ["paid"], d2: "paid", d3: "paid" },
+      { n: 38, vi: "đặt, để", v1: "put", v2: ["put"], v3: ["put"], d2: "put", d3: "put" },
+      { n: 39, vi: "đọc", v1: "read", v2: ["read"], v3: ["read"], d2: "read", d3: "read" },
+      { n: 40, vi: "chạy", v1: "run", v2: ["ran"], v3: ["run"], d2: "ran", d3: "run" },
+      { n: 41, vi: "nói", v1: "say", v2: ["said"], v3: ["said"], d2: "said", d3: "said" },
+      { n: 42, vi: "nhìn thấy", v1: "see", v2: ["saw"], v3: ["seen"], d2: "saw", d3: "seen" },
+      { n: 43, vi: "bán", v1: "sell", v2: ["sold"], v3: ["sold"], d2: "sold", d3: "sold" },
+      { n: 44, vi: "gửi", v1: "send", v2: ["sent"], v3: ["sent"], d2: "sent", d3: "sent" },
+      { n: 45, vi: "hát", v1: "sing", v2: ["sang"], v3: ["sung"], d2: "sang", d3: "sung" },
+      { n: 46, vi: "ngồi", v1: "sit", v2: ["sat"], v3: ["sat"], d2: "sat", d3: "sat" },
+      { n: 47, vi: "ngủ", v1: "sleep", v2: ["slept"], v3: ["slept"], d2: "slept", d3: "slept" },
+      { n: 48, vi: "nói (tiếng)", v1: "speak", v2: ["spoke"], v3: ["spoken"], d2: "spoke", d3: "spoken" },
+      { n: 49, vi: "tiêu, dành", v1: "spend", v2: ["spent"], v3: ["spent"], d2: "spent", d3: "spent" },
+      { n: 50, vi: "viết", v1: "write", v2: ["wrote"], v3: ["written"], d2: "wrote", d3: "written" }
+    ];
+
+    let wrongAnswersList = [];
+    let currentIrrFilter = "all";
+
+    /* ============================================================
+       SCORM 1.2 ENGINE (LMS360 & STANDALONE SAFE)
+       ============================================================ */
+    let scormInitialized = false;
+    let scormFinished = false;
+    let cachedScormAPI = null;
+
+    function scanWindowForAPI(win) {
+      let tries = 0;
+      while (win && tries < 10) {
+        try {
+          if (win.API) return win.API;
+          if (!win.parent || win.parent === win) break;
+          win = win.parent;
+        } catch (e) { break; }
+        tries++;
+      }
+      return null;
+    }
+
+    function findScormAPI(win) {
+      if (cachedScormAPI) return cachedScormAPI;
+      let api = scanWindowForAPI(win);
+      if (!api) {
+        try {
+          if (win && win.opener && win.opener !== win) {
+            api = scanWindowForAPI(win.opener);
+          }
+        } catch (e) {}
+      }
+      cachedScormAPI = api;
+      return api;
+    }
+
+    function initScorm() {
+      const api = findScormAPI(window);
+      if (!api) return;
+      try {
+        const res = api.LMSInitialize("");
+        if (res === "true" || res === true) {
+          scormInitialized = true;
+          const prev = api.LMSGetValue("cmi.core.lesson_status");
+          if (!prev || prev === "not attempted" || prev === "unknown") {
+            api.LMSSetValue("cmi.core.lesson_status", "incomplete");
+            api.LMSCommit("");
+          }
+          document.getElementById("scormStatusText").textContent = "Đã kết nối SCORM 1.2 (LMS360) — điểm sẽ tự đồng bộ khi nộp bài.";
+        }
+      } catch (e) {}
+    }
+
+    function syncScormScore(score10) {
+      const pct = Math.round(score10 * 10);
+      const api = findScormAPI(window);
+      if (api && scormInitialized && !scormFinished) {
+        try {
+          api.LMSSetValue("cmi.core.score.min", "0");
+          api.LMSSetValue("cmi.core.score.max", "100");
+          api.LMSSetValue("cmi.core.score.raw", String(pct));
+          api.LMSSetValue("cmi.core.lesson_status", "completed");
+          api.LMSCommit("");
+          document.getElementById("scormStatusText").textContent = `Đã đồng bộ điểm (${score10.toFixed(2).replace(".", ",")} / 10 — ${pct}%) và trạng thái completed lên LMS360.`;
+          return true;
+        } catch (e) {}
+      }
+      return false;
+    }
+
+    function finishScorm() {
+      const api = findScormAPI(window);
+      if (api && scormInitialized && !scormFinished) {
+        scormFinished = true;
+        try {
+          api.LMSCommit("");
+          api.LMSFinish("");
+        } catch (e) {}
+      }
+    }
+
+    /* ============================================================
+       AUDIO, TIMER, TABS & RENDERERS
+       ============================================================ */
+    function playTone(ok) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = ok ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(ok ? 660 : 210, ctx.currentTime);
+        if (ok) osc.frequency.setValueAtTime(880, ctx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.11, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.24);
+      } catch (e) {}
+    }
+
+    function speakVerb(v1, d2, d3) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const text = `${v1}, ${d2.replace("/", " or ")}, ${d3.replace("/", " or ")}`;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      } catch (e) {}
+    }
+
+    // Timer
+    let timerSeconds = 30 * 60;
+    let defaultTimerSeconds = 30 * 60;
+    let timerRunning = false;
+    let timerHandle = null;
+
+    function formatMMSS(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById("timerDisplay");
+      el.textContent = formatMMSS(Math.max(0, timerSeconds));
+      el.classList.toggle("urgent", timerSeconds > 0 && timerSeconds <= 60);
+    }
+
+    function setTimerMinutes(m) {
+      clearInterval(timerHandle);
+      timerRunning = false;
+      defaultTimerSeconds = m * 60;
+      timerSeconds = defaultTimerSeconds;
+      document.getElementById("timerToggleBtn").textContent = "Start";
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timerToggleBtn");
+      if (timerRunning) {
+        clearInterval(timerHandle);
+        timerRunning = false;
+        btn.textContent = "Resume";
+      } else {
+        if (timerSeconds <= 0) timerSeconds = defaultTimerSeconds;
+        timerRunning = true;
+        btn.textContent = "Pause";
+        timerHandle = setInterval(() => {
+          timerSeconds--;
+          updateTimerUI();
+          if (timerSeconds <= 0) {
+            clearInterval(timerHandle);
+            timerRunning = false;
+            btn.textContent = "Hết giờ";
+            playTone(false);
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerHandle);
+      timerRunning = false;
+      timerSeconds = defaultTimerSeconds;
+      document.getElementById("timerToggleBtn").textContent = "Start";
+      updateTimerUI();
+    }
+
+    function openPart(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById("part" + i).classList.toggle("active", i === n);
+        document.getElementById("tabBtn" + i).classList.toggle("active", i === n);
+      });
+    }
+
+    function renderPart1() {
+      document.getElementById("tenseGrid").innerHTML = tensesData.map(t => `
+        <div class="tense-card">
+          <div class="tense-head">${t.title}</div>
+          ${t.rows.map((r, rIdx) => `
+            <div class="formula-row" id="p1Row_${t.id}_${rIdx}">
+              <div class="formula-label">${r.code} Công thức:</div>
+              <select class="form-select" id="p1Sel_${t.id}_${rIdx}">
+                <option value="">-- Chọn công thức --</option>
+                ${r.opts.map(o => `<option value="${o}">${o}</option>`).join("")}
+              </select>
+              <div class="key-hint">✓ ${r.ans}<br><span style="color:var(--muted);">VD: ${r.vd}</span></div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderSelectCol(containerId, items) {
+      document.getElementById(containerId).innerHTML = items.map(item => `
+        <div class="formula-row" id="p2Row_${item.id}">
+          <div class="formula-label">${item.label}</div>
+          <select class="form-select" id="p2Sel_${item.id}">
+            <option value="">-- Chọn đáp án --</option>
+            ${item.opts.map(o => `<option value="${o}">${o}</option>`).join("")}
+          </select>
+          <div class="key-hint">✓ Đáp án: ${item.ans}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderInputCol(containerId, prefix, items, placeholder) {
+      document.getElementById(containerId).innerHTML = items.map(item => `
+        <div class="verb-item-row" id="p2Row_${prefix}_${item.n}">
+          <span style="min-width:30px;">${item.n}.</span>
+          <input type="text" class="verb-input" id="p2Inp_${prefix}_${item.n}" placeholder="${placeholder}" />
+          <span>: ${item.vi}</span>
+          <div class="key-hint" style="width:100%;">✓ Đáp án: ${item.key}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderPart2() {
+      renderSelectCol("col1Container", col1Items);
+      renderInputCol("col2Container", "pv", col2Items, "phrasal verb...");
+      renderSelectCol("col3Container", col3Items);
+      renderInputCol("col4Container", "tv", col4Items, "verb...");
+      renderInputCol("col5Container", "vg", col5Items, "verb...");
+    }
+
+    function renderPart3() {
+      document.getElementById("irrTableBody").innerHTML = irregularVerbs.map(v => `
+        <tr id="irrRow_${v.n}" data-n="${v.n}">
+          <td><strong>${v.n}.</strong> ${v.vi}</td>
+          <td><strong>${v.v1}</strong></td>
+          <td><input type="text" class="irr-inp" id="irrV2_${v.n}" placeholder="V2..." /></td>
+          <td><input type="text" class="irr-inp" id="irrV3_${v.n}" placeholder="V3..." /></td>
+          <td><span class="key-hint" style="margin:0;">${v.d2} / ${v.d3}</span></td>
+          <td><button type="button" class="speak-mini" onclick="speakVerb('${v.v1}', '${v.d2}', '${v.d3}')" title="Nghe phát âm">🔊</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function filterIrr(mode, btn) {
+      currentIrrFilter = mode;
+      document.querySelectorAll("#irrFilterStrip .filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      irregularVerbs.forEach(v => {
+        const tr = document.getElementById(`irrRow_${v.n}`);
+        if (!tr) return;
+        let show = true;
+        if (mode === "g1") show = v.n >= 1 && v.n <= 17;
+        else if (mode === "g2") show = v.n >= 18 && v.n <= 34;
+        else if (mode === "g3") show = v.n >= 35 && v.n <= 50;
+        else if (mode === "wrong") show = tr.classList.contains("err");
+        tr.classList.toggle("hidden-row", !show);
+      });
+    }
+
+    function norm(s) {
+      return s.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function fmtVN(num) {
+      return num.toFixed(2).replace(".", ",");
+    }
+
+    /* ============================================================
+       GRADING ENGINE (EXACT 10.00-POINT RUBRIC)
+       ============================================================ */
+    function submitWorksheet() {
+      wrongAnswersList = [];
+
+      // MỤC I: 20 cells × 0.15 = 3.00
+      let p1Correct = 0;
+      tensesData.forEach(t => {
+        t.rows.forEach((r, rIdx) => {
+          const val = document.getElementById(`p1Sel_${t.id}_${rIdx}`).value;
+          const ok = val === r.ans;
+          if (ok) p1Correct++;
+          else {
+            wrongAnswersList.push({
+              sec: `Mục I · ${t.title} ${r.code}`,
+              yours: val || "(chưa chọn)",
+              key: r.ans
+            });
+          }
+          const row = document.getElementById(`p1Row_${t.id}_${rIdx}`);
+          row.classList.remove("ok", "err");
+          row.classList.add(ok ? "ok" : "err");
+        });
+      });
+      const p1Score = p1Correct * 0.15;
+
+      // MỤC II: 5 columns × 0.40 = 2.00
+      let p2Score = 0;
+
+      // Col 1 (4 × 0.10)
+      col1Items.forEach(item => {
+        const val = document.getElementById(`p2Sel_${item.id}`).value;
+        const ok = val === item.ans;
+        if (ok) p2Score += 0.10;
+        else wrongAnswersList.push({ sec: `Mục II (Cột 1) · ${item.label}`, yours: val || "(chưa chọn)", key: item.ans });
+        const row = document.getElementById(`p2Row_${item.id}`);
+        row.classList.remove("ok", "err");
+        row.classList.add(ok ? "ok" : "err");
+      });
+
+      // Col 2 (10 × 0.04)
+      col2Items.forEach(item => {
+        const raw = document.getElementById(`p2Inp_pv_${item.n}`).value;
+        const ok = item.valid.includes(norm(raw));
+        if (ok) p2Score += 0.04;
+        else wrongAnswersList.push({ sec: `Mục II (Phrasal Verbs #${item.n}: ${item.vi})`, yours: raw.trim() || "(bỏ trống)", key: item.key });
+        const row = document.getElementById(`p2Row_pv_${item.n}`);
+        row.classList.remove("ok", "err");
+        row.classList.add(ok ? "ok" : "err");
+      });
+
+      // Col 3 (5 × 0.08)
+      col3Items.forEach(item => {
+        const val = document.getElementById(`p2Sel_${item.id}`).value;
+        const ok = val === item.ans;
+        if (ok) p2Score += 0.08;
+        else wrongAnswersList.push({ sec: `Mục II (Modal Verbs) · ${item.label}`, yours: val || "(chưa chọn)", key: item.ans });
+        const row = document.getElementById(`p2Row_${item.id}`);
+        row.classList.remove("ok", "err");
+        row.classList.add(ok ? "ok" : "err");
+      });
+
+      // Col 4 (10 × 0.04)
+      col4Items.forEach(item => {
+        const raw = document.getElementById(`p2Inp_tv_${item.n}`).value;
+        const ok = item.valid.includes(norm(raw));
+        if (ok) p2Score += 0.04;
+        else wrongAnswersList.push({ sec: `Mục II (Verbs + to V1 #${item.n}: ${item.vi})`, yours: raw.trim() || "(bỏ trống)", key: item.key });
+        const row = document.getElementById(`p2Row_tv_${item.n}`);
+        row.classList.remove("ok", "err");
+        row.classList.add(ok ? "ok" : "err");
+      });
+
+      // Col 5 (10 × 0.04)
+      col5Items.forEach(item => {
+        const raw = document.getElementById(`p2Inp_vg_${item.n}`).value;
+        const ok = item.valid.includes(norm(raw));
+        if (ok) p2Score += 0.04;
+        else wrongAnswersList.push({ sec: `Mục II (Verbs + V-ing #${item.n}: ${item.vi})`, yours: raw.trim() || "(bỏ trống)", key: item.key });
+        const row = document.getElementById(`p2Row_vg_${item.n}`);
+        row.classList.remove("ok", "err");
+        row.classList.add(ok ? "ok" : "err");
+      });
+
+      // MỤC III: 50 rows × 0.10 = 5.00
+      let p3Correct = 0;
+      irregularVerbs.forEach(v => {
+        const raw2 = document.getElementById(`irrV2_${v.n}`).value;
+        const raw3 = document.getElementById(`irrV3_${v.n}`).value;
+        const ok = v.v2.includes(norm(raw2)) && v.v3.includes(norm(raw3));
+        if (ok) p3Correct++;
+        else {
+          wrongAnswersList.push({
+            sec: `Mục III (#${v.n} ${v.v1} – ${v.vi})`,
+            yours: `${raw2.trim() || "___"} / ${raw3.trim() || "___"}`,
+            key: `${v.d2} / ${v.d3}`
+          });
+        }
+        const tr = document.getElementById(`irrRow_${v.n}`);
+        tr.classList.remove("ok", "err");
+        tr.classList.add(ok ? "ok" : "err");
+      });
+      const p3Score = p3Correct * 0.10;
+
+      // Round safely to 2 decimals
+      const total10 = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+
+      document.getElementById("tagP1").textContent = `${fmtVN(p1Score)} / 3,0`;
+      document.getElementById("tagP2").textContent = `${fmtVN(p2Score)} / 2,0`;
+      document.getElementById("tagP3").textContent = `${fmtVN(p3Score)} / 5,0`;
+      document.getElementById("totalScorePill").textContent = `Điểm: ${fmtVN(total10)} / 10,0`;
+
+      document.getElementById("worksheetMain").classList.add("show-keys");
+
+      const revBtn = document.getElementById("reviewWrongBtn");
+      revBtn.style.display = "inline-flex";
+      document.getElementById("wrongCountSpan").textContent = String(wrongAnswersList.length);
+
+      const studentName = document.getElementById("studentName").value.trim() || "Học sinh";
+      const studentClass = document.getElementById("studentClass").value.trim();
+      const synced = syncScormScore(total10);
+
+      const banner = document.getElementById("resultBanner");
+      banner.style.display = "block";
+      banner.textContent = `Kết quả của ${studentName}${studentClass ? " (" + studentClass + ")" : ""}: ${fmtVN(total10)} / 10,0 điểm — Mục I: ${fmtVN(p1Score)}/3,0 · Mục II: ${fmtVN(p2Score)}/2,0 · Mục III: ${fmtVN(p3Score)}/5,0 (Còn ${wrongAnswersList.length} câu cần xem lại)${synced ? " · Đã gửi điểm lên LMS360." : "."}`;
+
+      playTone(total10 >= 5.0);
+    }
+
+    function toggleShowKeys() {
+      document.getElementById("worksheetMain").classList.toggle("show-keys");
+    }
+
+    function openWrongModal() {
+      const body = document.getElementById("wrongModalBody");
+      if (wrongAnswersList.length === 0) {
+        body.innerHTML = `<div style="padding:16px;background:var(--ok-bg);color:var(--ok);border-radius:12px;font-size:1.25rem;font-weight:800;">🎉 Xuất sắc! Em đã trả lời đúng 100% (10,0 / 10,0 điểm) — không có câu sai nào!</div>`;
+      } else {
+        body.innerHTML = `
+          <table class="wrong-table">
+            <thead>
+              <tr><th>#</th><th>Mục / Câu hỏi</th><th>Bài làm của em</th><th>Đáp án chuẩn</th></tr>
+            </thead>
+            <tbody>
+              ${wrongAnswersList.map((w, i) => `
+                <tr>
+                  <td><strong>${i + 1}</strong></td>
+                  <td>${w.sec}</td>
+                  <td style="color:var(--err);font-weight:700;">${w.yours}</td>
+                  <td style="color:var(--ok);font-weight:800;">${w.key}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+      document.getElementById("wrongModal").classList.add("open");
+    }
+
+    function closeWrongModal() {
+      document.getElementById("wrongModal").classList.remove("open");
+    }
+
+    function resetWorksheet() {
+      wrongAnswersList = [];
+      document.getElementById("worksheetMain").classList.remove("show-keys");
+      document.getElementById("resultBanner").style.display = "none";
+      document.getElementById("reviewWrongBtn").style.display = "none";
+      document.getElementById("tagP1").textContent = "0,00 / 3,0";
+      document.getElementById("tagP2").textContent = "0,00 / 2,0";
+      document.getElementById("tagP3").textContent = "0,00 / 5,0";
+      document.getElementById("totalScorePill").textContent = "Điểm: 0,00 / 10,0";
+      renderPart1();
+      renderPart2();
+      renderPart3();
+      filterIrr("all", document.querySelector("#irrFilterStrip .filter-btn"));
+    }
+
+    /* INITIALIZE */
+    initScorm();
+    renderPart1();
+    renderPart2();
+    renderPart3();
+    updateTimerUI();
+
+    window.addEventListener("beforeunload", finishScorm);
+    window.addEventListener("pagehide", finishScorm);
+  </script>
+</body>
+</html>
