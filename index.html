@@ -555,6 +555,17 @@
       line-height: 1.55;
     }
 
+    .result-banner.warn {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .input-missing {
+      border-color: var(--err) !important;
+      background: #fff1f2 !important;
+    }
+
     /* WRONG ANSWERS MODAL */
     .modal-backdrop {
       position: fixed;
@@ -1468,10 +1479,40 @@
       return num.toFixed(2).replace(".", ",");
     }
 
+    const TEACHER_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbwVhyW7kh7T018-MyDIBMxutkMXGlK-bZY470shVr9BldSHwboqslXaYfTVOTmvK9M/exec";
+
     /* ============================================================
        GRADING ENGINE (EXACT 10.00-POINT RUBRIC)
        ============================================================ */
     function submitWorksheet() {
+      const nameInput = document.getElementById("studentName");
+      const classInput = document.getElementById("studentClass");
+      const studentName = nameInput.value.trim();
+      const studentClass = classInput.value.trim();
+
+      nameInput.classList.remove("input-missing");
+      classInput.classList.remove("input-missing");
+
+      if (!studentName || !studentClass) {
+        const missingParts = [];
+        if (!studentName) {
+          nameInput.classList.add("input-missing");
+          missingParts.push("Họ và tên");
+        }
+        if (!studentClass) {
+          classInput.classList.add("input-missing");
+          missingParts.push("Lớp");
+        }
+        const warnBanner = document.getElementById("resultBanner");
+        warnBanner.style.display = "block";
+        warnBanner.classList.add("warn");
+        warnBanner.textContent = `⚠️ Em hãy nhập đầy đủ ${missingParts.join(" và ")} trước khi nộp bài nhé!`;
+        playTone(false);
+        if (!studentName && typeof nameInput.focus === "function") nameInput.focus();
+        else if (!studentClass && typeof classInput.focus === "function") classInput.focus();
+        return;
+      }
+
       wrongAnswersList = [];
 
       // MỤC I: 20 cells × 0.15 = 3.00
@@ -1587,15 +1628,39 @@
       revBtn.style.display = "inline-flex";
       document.getElementById("wrongCountSpan").textContent = String(wrongAnswersList.length);
 
-      const studentName = document.getElementById("studentName").value.trim() || "Học sinh";
-      const studentClass = document.getElementById("studentClass").value.trim();
       const synced = syncScormScore(total10);
+      const baseSummary = `Kết quả của ${studentName} (${studentClass}): ${fmtVN(total10)} / 10,0 điểm — Mục I: ${fmtVN(p1Score)}/3,0 · Mục II: ${fmtVN(p2Score)}/2,0 · Mục III: ${fmtVN(p3Score)}/5,0 (Còn ${wrongAnswersList.length} câu cần xem lại)${synced ? " · Đã đồng bộ LMS360" : ""}`;
 
       const banner = document.getElementById("resultBanner");
       banner.style.display = "block";
-      banner.textContent = `Kết quả của ${studentName}${studentClass ? " (" + studentClass + ")" : ""}: ${fmtVN(total10)} / 10,0 điểm — Mục I: ${fmtVN(p1Score)}/3,0 · Mục II: ${fmtVN(p2Score)}/2,0 · Mục III: ${fmtVN(p3Score)}/5,0 (Còn ${wrongAnswersList.length} câu cần xem lại)${synced ? " · Đã gửi điểm lên LMS360." : "."}`;
+      banner.classList.remove("warn");
+      banner.textContent = `${baseSummary} · Đang gửi kết quả lên hệ thống của giáo viên...`;
 
       playTone(total10 >= 5.0);
+
+      const payload = {
+        name: studentName,
+        className: studentClass,
+        score: total10,
+        wrongItems: wrongAnswersList.map(w => `${w.sec} (Em: ${w.yours} | Đúng: ${w.key})`)
+      };
+
+      try {
+        if (typeof fetch === "function") {
+          fetch(TEACHER_ENDPOINT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify(payload)
+          })
+            .then(() => {
+              banner.classList.remove("warn");
+              banner.textContent = `${baseSummary} · Đã gửi kết quả lên hệ thống của giáo viên.`;
+            })
+            .catch(() => {
+              banner.textContent = `${baseSummary} · Không thể gửi kết quả lên hệ thống của giáo viên (vui lòng kiểm tra kết nối mạng).`;
+            });
+        }
+      } catch (e) {}
     }
 
     function toggleShowKeys() {
@@ -1635,7 +1700,9 @@
     function resetWorksheet() {
       wrongAnswersList = [];
       document.getElementById("worksheetMain").classList.remove("show-keys");
-      document.getElementById("resultBanner").style.display = "none";
+      const banner = document.getElementById("resultBanner");
+      banner.style.display = "none";
+      banner.classList.remove("warn");
       document.getElementById("reviewWrongBtn").style.display = "none";
       document.getElementById("tagP1").textContent = "0,00 / 3,0";
       document.getElementById("tagP2").textContent = "0,00 / 2,0";
@@ -1653,6 +1720,13 @@
     renderPart2();
     renderPart3();
     updateTimerUI();
+
+    ["studentName", "studentClass"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && typeof el.addEventListener === "function") {
+        el.addEventListener("input", () => el.classList.remove("input-missing"));
+      }
+    });
 
     window.addEventListener("beforeunload", finishScorm);
     window.addEventListener("pagehide", finishScorm);
